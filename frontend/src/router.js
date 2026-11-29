@@ -1,8 +1,10 @@
-
 import { createRouter, createWebHistory } from 'vue-router'
 
 // Cada tela é carregada só quando o usuário entra nela (import dinâmico).
 const routes = [
+  // Dashboard com gráficos
+  { path: '/', name: 'dashboard', component: () => import('./views/DashboardView.vue'), meta: { titulo: 'Dashboard' } },
+
   // Listagem e busca de entidades — Commit 2
   { path: '/alunos', name: 'alunos', component: () => import('./views/EntidadeView.vue'), props: { entidade: 'alunos' }, meta: { titulo: 'Alunos' } },
   { path: '/professores', name: 'professores', component: () => import('./views/EntidadeView.vue'), props: { entidade: 'professores' }, meta: { titulo: 'Professores' } },
@@ -26,4 +28,3 @@ router.afterEach((to) => {
 })
 
 export default router
-
