@@ -2,20 +2,22 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 // Cada tela é carregada só quando o usuário entra nela (import dinâmico).
 const routes = [
-  // Dashboard com gráficos
   { path: '/', name: 'dashboard', component: () => import('./views/DashboardView.vue'), meta: { titulo: 'Dashboard' } },
-
-  // Lista de TCCs com filtros
   { path: '/tccs', name: 'tccs', component: () => import('./views/TccListaView.vue'), meta: { titulo: 'TCCs' } },
-
-  // Listagem e busca de entidades — Commit 2
-  { path: '/alunos', name: 'alunos', component: () => import('./views/EntidadeView.vue'), props: { entidade: 'alunos' }, meta: { titulo: 'Alunos' } },
-  { path: '/professores', name: 'professores', component: () => import('./views/EntidadeView.vue'), props: { entidade: 'professores' }, meta: { titulo: 'Professores' } },
-  { path: '/cursos', name: 'cursos', component: () => import('./views/EntidadeView.vue'), props: { entidade: 'cursos' }, meta: { titulo: 'Cursos' } },
-  { path: '/departamentos', name: 'departamentos', component: () => import('./views/EntidadeView.vue'), props: { entidade: 'departamentos' }, meta: { titulo: 'Departamentos' } },
-  { path: '/unidades', name: 'unidades', component: () => import('./views/EntidadeView.vue'), props: { entidade: 'unidades' }, meta: { titulo: 'Unidades' } },
-
-  // Esta rota deve continuar por último
+  // Uma única tela genérica atende as cinco listagens de cadastros.
+  ...Object.entries({
+    alunos: 'Alunos',
+    professores: 'Professores',
+    cursos: 'Cursos',
+    departamentos: 'Departamentos',
+    unidades: 'Unidades acadêmicas',
+  }).map(([tipo, titulo]) => ({
+    path: `/${tipo}`,
+    name: tipo,
+    component: () => import('./views/EntidadeView.vue'),
+    props: { tipo },
+    meta: { titulo },
+  })),
   { path: '/:caminho(.*)*', name: 'nao-encontrado', component: () => import('./views/NaoEncontradoView.vue') },
 ]
 
