@@ -4,6 +4,14 @@ import { createRouter, createWebHistory } from 'vue-router'
 const routes = [
   { path: '/', name: 'dashboard', component: () => import('./views/DashboardView.vue'), meta: { titulo: 'Dashboard' } },
   { path: '/tccs', name: 'tccs', component: () => import('./views/TccListaView.vue'), meta: { titulo: 'TCCs' } },
+  { path: '/tccs/novo', name: 'tcc-novo', component: () => import('./views/TccFormView.vue'), meta: { titulo: 'Cadastrar TCC' } },
+  { path: '/tccs/:id(\\d+)', name: 'tcc', component: () => import('./views/TccDetalheView.vue'), meta: { titulo: 'TCC' } },
+  {
+    path: '/tccs/:id(\\d+)/editar',
+    name: 'tcc-editar',
+    component: () => import('./views/TccFormView.vue'),
+    meta: { titulo: 'Editar TCC' },
+  },
   // Uma única tela genérica atende as cinco listagens de cadastros.
   ...Object.entries({
     alunos: 'Alunos',
@@ -18,21 +26,6 @@ const routes = [
     props: { tipo },
     meta: { titulo },
   })),
-
-  // Cadastro e edição de TCC — Commit 3
-  {
-    path: '/tccs/novo',
-    name: 'tcc-novo',
-    component: () => import('./views/TccFormView.vue'),
-    meta: { titulo: 'Cadastrar TCC' },
-  },
-  {
-    path: '/tccs/:id/editar',
-    name: 'tcc-editar',
-    component: () => import('./views/TccFormView.vue'),
-    meta: { titulo: 'Editar TCC' },
-  },
-
   { path: '/:caminho(.*)*', name: 'nao-encontrado', component: () => import('./views/NaoEncontradoView.vue') },
 ]
 
