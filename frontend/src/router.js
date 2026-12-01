@@ -18,6 +18,21 @@ const routes = [
     props: { tipo },
     meta: { titulo },
   })),
+
+  // Cadastro e edição de TCC — Commit 3
+  {
+    path: '/tccs/novo',
+    name: 'tcc-novo',
+    component: () => import('./views/TccFormView.vue'),
+    meta: { titulo: 'Cadastrar TCC' },
+  },
+  {
+    path: '/tccs/:id/editar',
+    name: 'tcc-editar',
+    component: () => import('./views/TccFormView.vue'),
+    meta: { titulo: 'Editar TCC' },
+  },
+
   { path: '/:caminho(.*)*', name: 'nao-encontrado', component: () => import('./views/NaoEncontradoView.vue') },
 ]
 
