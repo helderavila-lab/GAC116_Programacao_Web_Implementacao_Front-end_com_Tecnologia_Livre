@@ -13,7 +13,13 @@ const routes = [
     meta: { titulo: 'Editar TCC' },
   },
   { path: '/quadro', name: 'quadro', component: () => import('./views/QuadroView.vue'), meta: { titulo: 'Quadro de status' } },
-
+  {
+    path: '/professores/:id(\\d+)',
+    name: 'professor',
+    component: () => import('./views/ProfessorView.vue'),
+    meta: { titulo: 'Professor' },
+  },
+  { path: '/estrutura', name: 'estrutura', component: () => import('./views/EstruturaView.vue'), meta: { titulo: 'Estrutura acadêmica' } },
   // Uma única tela genérica atende as cinco listagens de cadastros.
   ...Object.entries({
     alunos: 'Alunos',
