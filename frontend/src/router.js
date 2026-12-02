@@ -12,6 +12,8 @@ const routes = [
     component: () => import('./views/TccFormView.vue'),
     meta: { titulo: 'Editar TCC' },
   },
+  { path: '/quadro', name: 'quadro', component: () => import('./views/QuadroView.vue'), meta: { titulo: 'Quadro de status' } },
+
   // Uma única tela genérica atende as cinco listagens de cadastros.
   ...Object.entries({
     alunos: 'Alunos',
