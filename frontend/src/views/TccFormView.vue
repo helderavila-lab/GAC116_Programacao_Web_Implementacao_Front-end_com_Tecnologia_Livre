@@ -695,7 +695,9 @@ fieldset {
 }
 .tres-colunas {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* Em telas médias as colunas ficavam estreitas e cortavam o texto dos selects;
+     assim cada campo tem no mínimo 200px e o que não cabe desce para a linha de baixo. */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 16px;
 }
 .aviso {
